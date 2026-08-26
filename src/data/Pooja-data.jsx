@@ -4,6 +4,14 @@ const PoojaData = [
         en: "🕉️ Bhoomi Pooja",
     },
     {
+        ml: "🕉️ ദിവസ പൂജ",
+        en: "🕉️ day to day pooja",
+    },
+    {
+        ml: "🕉️ അന്നദാനം",
+        en: "🕉️ Annadhanam",
+    },
+    {
         ml: "🕉️ ഗണപതി ഹോമം (വിഘ്‌നനിവാരണം)",
         en: "🕉️ Ganapathi Homam (Removal of Obstacles)",
     },
