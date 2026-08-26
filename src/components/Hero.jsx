@@ -245,7 +245,8 @@ function Hero() {
           {/* Location */}
           <p
             ref={locationRef}
-            className="mt-7 font-display text-sm font-bold uppercase tracking-[0.25em] text-[#F3DFC0] sm:text-base md:tracking-[0.35em]"
+            className="mt-7 font-display text-[10px] font-bold uppercase tracking-[0.25em] text-[#F3DFC0] 
+            sm:text-base md:tracking-[0.35em]" 
           >
             { language === "ml" ? "പന്നിയൂർ" : "Panniyoor"}
             <span className="mx-2">•</span>
