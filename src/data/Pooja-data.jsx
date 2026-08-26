@@ -6,10 +6,10 @@ const PoojaData = [
     {
         ml: "🕉️ ദിവസ പൂജ",
         en: "🕉️ day to day pooja",
-    },
+    }, 
     {
-        ml: "🕉️ അന്നദാനം",
-        en: "🕉️ Annadhanam",
+        ml: "🍚 അന്നദാനം (ദാരിദ്ര്യ ദുഃഖശമനം)",
+        en: "🍚 Annadanam (Relief from Poverty)",
     },
     {
         ml: "🕉️ ഗണപതി ഹോമം (വിഘ്‌നനിവാരണം)",
@@ -62,10 +62,6 @@ const PoojaData = [
     {
         ml: "🌸 തൃമധുരം (വിദ്യ, വിജയം)",
         en: "🌸 Trimadhuram (Education & Success)",
-    },
-    {
-        ml: "🍚 അന്നദാനം (ദാരിദ്ര്യ ദുഃഖശമനം)",
-        en: "🍚 Annadanam (Relief from Poverty)",
     },
     {
         ml: "🪔 എണ്ണ വിളക്ക് (വാതരോഗ ശമനം, ശനിദോഷ നിവാരണം)",
