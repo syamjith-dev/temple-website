@@ -2,10 +2,14 @@ import { useLayoutEffect, useRef } from "react";
 import PoojaData from "../data/Pooja-data";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Pooja = () => {
+
+  const { language } = useLanguage();
+
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const gridRef = useRef(null);
@@ -79,7 +83,7 @@ const Pooja = () => {
         </span>
 
         <h2 className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl">
-          പ്രധാന പൂജകളും വഴിപാടുകളും
+          { language === "ml" ? "പ്രധാന പൂജകളും വഴിപാടുകളും" : "Main Poojas and Offerings"}
         </h2>
 
         {/* Decorative Line */}
@@ -108,7 +112,7 @@ const Pooja = () => {
               <span className="mb-4 h-1.5 w-1.5 rotate-45 bg-[#A67C32] transition-transform duration-500 group-hover:rotate-90" />
 
               <p className="font-malayalam text-base font-medium leading-7 text-[#4B3A29] transition-colors duration-300 group-hover:text-[#8F6827]">
-                {pooja.name}
+                {language === "ml" ? pooja.ml : pooja.en}
               </p>
             </div>
           </div>

@@ -1,8 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
+import { useLanguage } from "../Context/LanguageContext";
 
 const Footer = () => {
   const footerRef = useRef(null);
+
+  const { language } = useLanguage();
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -45,7 +48,8 @@ const Footer = () => {
 
         {/* Temple Name */}
         <p className="mt-4 font-malayalam text-lg font-medium text-[#F5EBDD] sm:text-xl">
-          പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം
+          {language === 'ml' ? "പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം" 
+          : "Panniyur Sree Varahamurthy Temple"}
         </p>
 
         {/* Decorative Line */}
@@ -59,7 +63,8 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="mt-5 font-body text-xs tracking-wide text-[#CBBBA3]">
-          © 2026 പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം
+          {language === 'ml' ? "© പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം" 
+          : "© Panniyur Sree Varahamurthy Temple"}
         </p>
 
       </div>

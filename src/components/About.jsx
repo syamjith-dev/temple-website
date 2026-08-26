@@ -2,10 +2,14 @@ import { useLayoutEffect, useRef } from "react";
 import heroImage from "../assets/images/temple-1.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
+
+  const { language } = useLanguage();
+
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
   const contentRef = useRef(null);
@@ -179,7 +183,7 @@ const About = () => {
             ref={headingRef}
             className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl"
           >
-            ശ്രീ വരാഹമൂർത്തി
+            { language === "ml" ? "ശ്രീ വരാഹമൂർത്തി" : "Sree varahamoorthy"}
           </h2>
 
           {/* Decorative Line */}
@@ -199,9 +203,13 @@ const About = () => {
             ref={paragraphRef}
             className="mx-auto mt-8 max-w-xl font-malayalam text-base font-medium leading-8 text-[#5B4A38] sm:text-lg sm:leading-9"
           >
-            ഭൂമിയെ രക്ഷിച്ച വരാഹാവതാരമായ ശ്രീ വരാഹമൂർത്തി ഉഗ്രസ്വഭാവവും
+            
+            { language === "ml" ? `ഭൂമിയെ രക്ഷിച്ച വരാഹാവതാരമായ ശ്രീ വരാഹമൂർത്തി ഉഗ്രസ്വഭാവവും
             കരുണയും ഒരുപോലെ ഉള്ള ദൈവമാണ്. ശുദ്ധമായ ഭക്തിയോടെ
-            പ്രാർത്ഥിച്ചാൽ ദൈവാനുഗ്രഹം ഉറപ്പാണെന്നാണ് വിശ്വാസം.
+            പ്രാർത്ഥിച്ചാൽ ദൈവാനുഗ്രഹം ഉറപ്പാണെന്നാണ് വിശ്വാസം.` : 
+            `Shri Varahamurthy, the incarnation of Varaha who saved the earth, is a God who is both 
+            fierce and merciful. It is believed that if you pray to him with pure devotion, you are 
+            assured of divine blessings.`}
           </p>
 
         </div>

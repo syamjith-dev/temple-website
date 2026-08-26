@@ -1,10 +1,15 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Timing = () => {
+
+  const { language } = useLanguage();
+
+
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const labelRef = useRef(null);
@@ -125,7 +130,7 @@ const Timing = () => {
           ref={headingRef}
           className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl"
         >
-          നട തുറക്കൽ
+          {language === "ml" ? "നട തുറക്കൽ" : "Opening and closing"}
         </h2>
 
         {/* Decorative Line */}
@@ -143,7 +148,7 @@ const Timing = () => {
           className="mx-auto mt-10 max-w-xl border-y border-[#A67C32]/30 py-8"
         >
           <p className="font-malayalam text-lg font-medium leading-9 text-[#4B3A29] sm:text-xl">
-            ഞായറാഴ്ച
+            {language === "ml" ? "ഞായറാഴ്ച" : "Sunday"}
           </p>
 
           <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-[#8F6827] sm:text-3xl">
@@ -154,7 +159,7 @@ const Timing = () => {
             ref={noteRef}
             className="mt-4 font-malayalam text-base leading-8 text-[#5B4A38]"
           >
-            അതുകഴിഞ്ഞ് അന്നദാനം
+            {language === "ml" ? "" : "Then the food is served"}
           </p>
         </div>
       </div>

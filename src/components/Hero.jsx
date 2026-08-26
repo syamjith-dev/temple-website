@@ -3,10 +3,14 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heroImage from "../assets/images/hero-img.png";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function Hero() {
+
+  const { language } = useLanguage();
+
   const heroRef = useRef(null);
   const imageRef = useRef(null);
   const contentRef = useRef(null);
@@ -229,9 +233,13 @@ function Hero() {
           {/* Main Heading */}
           <h1
             ref={headingRef}
-            className="max-w-6xl font-display text-5xl uppercase leading-[0.9] tracking-[0.08em] text-[#FFF7E8] drop-shadow-[0_3px_4px_rgba(35,20,12,0.75)] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5rem]"
+            className="max-w-6xl font-display text-4xl uppercase  tracking-[0.08em] 
+            text-[#FFF7E8] drop-shadow-[0_3px_4px_rgba(35,20,12,0.75)] sm:text-6xl md:text-7xl 
+            lg:text-8xl xl:text-[5rem]"
           >
-            ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം
+            {language === "ml"
+              ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
+              : "Sree Varahamoorthy Temple"}
           </h1>
 
           {/* Location */}
@@ -239,11 +247,11 @@ function Hero() {
             ref={locationRef}
             className="mt-7 font-display text-sm font-bold uppercase tracking-[0.25em] text-[#F3DFC0] sm:text-base md:tracking-[0.35em]"
           >
-            പന്നിയൂർ
+            { language === "ml" ? "പന്നിയൂർ" : "Panniyoor"}
             <span className="mx-2">•</span>
-            തുളുവങ്ങാട്
+            { language === "ml" ? "തുളുവങ്ങാട്" : "Thuluvangadu"}
             <span className="mx-2">•</span>
-            കണ്ണൂർ
+            { language === "ml" ? "കണ്ണൂർ" : "Kannur"}
           </p>
 
           {/* CTA */}
@@ -252,7 +260,7 @@ function Hero() {
             href="#about"
             className="group mt-9 flex items-center gap-3 rounded-xl bg-[#ff9900] px-7 py-3 font-display text-lg text-[#000000] transition-all duration-500 hover:bg-[#cb5805] hover:text-white"
           >
-            <span>കൂടുതൽ അറിയുക</span>
+            <span>{ language === "ml" ? "കൂടുതൽ അറിയുക" : "Know more"}</span>
 
             <ArrowRight
               size={17}

@@ -1,15 +1,19 @@
 import { Menu, X, Clock3 } from "lucide-react";
 import { useState } from "react";
+import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "../Context/LanguageContext";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const { language } = useLanguage();
+
   const navLinks = [
-    { name: "ചരിത്രം", href: "#history" },
-    { name: "ദൈവം ", href: "#about" },
-    { name: "പൂജകൾ ", href: "#pooja" },
-    { name: "ഉത്സവം", href: "#ulsavam" },
-    { name: "ബന്ധപ്പെടുക", href: "#contact" },
+    { ml: "ചരിത്രം", en: "History", href: "#history" },
+    { ml: "ദൈവം", en: "God", href: "#about" },
+    { ml: "പൂജകൾ", en: "Pooja", href: "#pooja" },
+    { ml: "ഉത്സവം", en: "Festival", href: "#festival" },
+    { ml: "ബന്ധപ്പെടുക", en: "Contact", href: "#contact" },
   ];
 
   return (
@@ -30,7 +34,9 @@ function Navbar() {
 
           <span className="font-display text-xl font-semibold tracking-wide text-[#ffffff] 
           md:text-2xl">
-            ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം
+            {language === "ml"
+              ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
+              : "Sree Varahamoorthy Temple"}
           </span>
         </a>
 
@@ -41,23 +47,14 @@ function Navbar() {
               key={link.name}
               href={link.href}
               className={`relative font-body text-sm text-[#ffffff] transition-colors duration-300 font-bold
-                hover:text-[#ffb700] ${
-                index === 0 ? "text-[#000000]" : ""
-              }`}
+                hover:text-[#ffb700] ${index === 0 ? "text-[#000000]" : ""
+                }`}
             >
-              {link.name}
+              {language === "ml" ? link.ml : link.en}
             </a>
           ))}
 
-          {/* Temple Timings */}
-          <a
-            href="#timing"
-            className="flex items-center gap-2 rounded-md bg-[#ffaa17] px-5 py-3 font-body text-sm text-[#302417] 
-            transition-all duration-300 hover:bg-[#d78d02] hover:text-white "
-          >
-            <Clock3 size={16} strokeWidth={1.5} />
-            Temple Timings
-          </a>
+          <LanguageSelector />
         </div>
 
         {/* Mobile Button */}
@@ -83,18 +80,11 @@ function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className=" text-center border-b border-[#a67c32]/15 py-4 font-body text-sm text-[#302417] transition-colors hover:text-[#a67c32]"
               >
-                {link.name}
+                {language === "ml" ? link.ml : link.en}
               </a>
             ))}
 
-            <a
-              href="#timings"
-              onClick={() => setMenuOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 border border-[#a67c32] px-5 py-3 font-body text-sm text-[#302417]"
-            >
-              <Clock3 size={16} />
-              Temple Timings
-            </a>
+            <LanguageSelector />
           </div>
         </div>
       )}

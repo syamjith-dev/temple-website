@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
+
+  const { language } = useLanguage();
+
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const mapRef = useRef(null);
@@ -69,7 +73,7 @@ const Contact = () => {
         </span>
 
         <h2 className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl">
-          ബന്ധപ്പെടുക
+          {language === "ml" ? "ബന്ധപ്പെടുക" : "Contact"}
         </h2>
 
         {/* Decorative Line */}
@@ -91,8 +95,12 @@ const Contact = () => {
           className="flex flex-col justify-center"
         >
           <p className="font-malayalam text-base leading-8 text-[#5B4A38] sm:text-lg sm:leading-9">
-            ക്ഷേത്രത്തിലേക്ക് എത്തിച്ചേരുന്നതിനും കൂടുതൽ വിവരങ്ങൾ
-            അറിയുന്നതിനും താഴെ നൽകിയിരിക്കുന്ന വിവരങ്ങൾ ഉപയോഗിക്കാം.
+            
+            {
+              language === "ml" ? `ക്ഷേത്രത്തിലേക്ക് എത്തിച്ചേരുന്നതിനും കൂടുതൽ വിവരങ്ങൾ
+            അറിയുന്നതിനും താഴെ നൽകിയിരിക്കുന്ന വിവരങ്ങൾ ഉപയോഗിക്കാം.` : `The information given below can be used to reach the temple and get more 
+              information.`
+            }
           </p>
 
           <div className="mt-8 border-t border-[#A67C32]/25">
@@ -104,9 +112,9 @@ const Contact = () => {
               </span>
 
               <p className="mt-2 font-malayalam text-base leading-8 text-[#302417] sm:text-lg">
-                പന്നിയൂർ, തുളുവങ്ങാട്,
+                {language === "ml" ? "പന്നിയൂർ, തുളുവങ്ങാട്," : "Panniyoor, Thuluvangadu"}
                 <br />
-                കണ്ണൂർ – 670142
+                {language === "ml" ? "കണ്ണൂർ – 670142" : "Kannur - 670142"}
               </p>
             </div>
 
@@ -117,7 +125,8 @@ const Contact = () => {
               </span>
 
               <p className="mt-2 font-malayalam text-base leading-8 text-[#302417] sm:text-lg">
-                കണ്ണൂർ നഗരത്തിൽ നിന്ന് റോഡ് സൗകര്യം
+                {language === 'ml' ? "കണ്ണൂർ നഗരത്തിൽ നിന്ന് റോഡ് സൗകര്യം"
+                : "Road access from kannur city"}
               </p>
             </div>
 

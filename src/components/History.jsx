@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const History = () => {
+
+  const { language } = useLanguage();
+
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const labelRef = useRef(null);
@@ -124,7 +128,7 @@ const History = () => {
           ref={headingRef}
           className="mt-5 font-malayalam text-3xl font-semibold leading-tight text-[#302417] sm:text-4xl md:text-5xl"
         >
-          ക്ഷേത്ര ചരിത്രം
+          {language === "ml" ? "ക്ഷേത്ര ചരിത്രം" : "Temple History"}
         </h2>
 
         {/* Decorative Line */}
@@ -141,12 +145,15 @@ const History = () => {
           ref={paragraphRef}
           className="mx-auto mt-9 max-w-3xl font-malayalam text-base font-medium leading-8 text-[#5B4A38] sm:text-lg sm:leading-9"
         >
-          സഹസ്രാബ്ദത്തിലധികം പഴക്കമുള്ളതും ഋഷിവര്യന്മാരാൽ സംപൂജ്യവുമായ
+          {language === "ml" ? `സഹസ്രാബ്ദത്തിലധികം പഴക്കമുള്ളതും ഋഷിവര്യന്മാരാൽ സംപൂജ്യവുമായ
           സ്ഥലത്ത് ശ്രേഷ്‌ഠന്മാരായ തുളു വർഗ്ഗക്കാരുടെ ആഗമനാവസരത്തിൽ
           ഋഷിവര്യന്മാരുമായുള്ള കൂടിക്കാഴ്‌ചയിൽ ദേവസത്ത് പ്രകൃത്യാത്തന്നെ
           ആവിർഭവിക്കുകയും, പ്രസ്തുത മഹത്വത്താൽ തുളുവൻകാട് എന്ന മാഹാത്മ്യത
           സിദ്ധിക്കുകയും ഈ പുണ്യാത്മാക്കളാൽ വൈഷണവാംശമായി ശ്രീ
-          വരാഹമൂർത്തിയെ ആരാധിക്കുകയും ചെയ്തു‌.
+          വരാഹമൂർത്തിയെ ആരാധിക്കുകയും ചെയ്തു‌.` : `At a place that is more than a millennium old and 
+          revered by sages, upon the arrival of the noble Tulu people, the temple naturally emerged during the 
+          meeting with the sages. Due to this greatness, it attained the greatness of the Tulu forest, 
+          and these pious souls worshipped Lord Varahamurthy as a Vaishnavasma.`}
         </p>
 
       </div>

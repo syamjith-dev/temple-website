@@ -2,10 +2,14 @@ import { useLayoutEffect, useRef } from "react";
 import gallaryImgData from "../data/Gallary-img-data";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Ulsavam = () => {
+
+  const { language } = useLanguage();
+
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const descriptionRef = useRef(null);
@@ -81,7 +85,7 @@ const Ulsavam = () => {
   return (
     <section
       ref={sectionRef}
-      id="ulsavam"
+      id="festival"
       className="flex w-full flex-col items-center bg-[#F6F1E7] px-6 py-20 md:px-10 lg:py-28"
     >
       {/* Heading */}
@@ -94,7 +98,7 @@ const Ulsavam = () => {
         </span>
 
         <h2 className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl">
-          ഉത്സവം
+          { language === "ml" ? "ഉത്സവം" : "Festival"}
         </h2>
 
         {/* Decorative Line */}
@@ -112,8 +116,12 @@ const Ulsavam = () => {
         ref={descriptionRef}
         className="mt-8 max-w-3xl text-center font-malayalam text-base font-medium leading-8 text-[#5B4A38] sm:text-lg sm:leading-9"
       >
-        പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രത്തിൽ പ്രധാനമായും അരങ്ങേറുന്നത്
-        തിടമ്പ്‌നൃത്തം ആണ്. ഏപ്രിൽ മാസാവസാനമാണ് ഉത്സവം അരങ്ങേറുന്നത്.
+        
+        {
+          language === "ml" ? `പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രത്തിൽ പ്രധാനമായും അരങ്ങേറുന്നത്
+        തിടമ്പ്‌നൃത്തം ആണ്. ഏപ്രിൽ മാസാവസാനമാണ് ഉത്സവം അരങ്ങേറുന്നത്.` : `The main event at the Panniyoor Sree Varahamurthy Temple is the Thidambu 
+          Nritham. The festival takes place at the end of April.`
+        }
       </p>
 
       {/* Gallery */}
