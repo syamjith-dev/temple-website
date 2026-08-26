@@ -112,7 +112,7 @@ function Intro({ onComplete }) {
           ref={titleRef}
           className="font-display text-xl tracking-[0.12em] text-[#F5EBDD] md:text-3xl"
         >
-          Sree Varhamoothy Temple
+          Sree Varhamoorthy Temple
         </h1>
 
         <p
