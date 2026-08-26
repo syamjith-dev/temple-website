@@ -159,7 +159,7 @@ const Timing = () => {
             ref={noteRef}
             className="mt-4 font-malayalam text-base leading-8 text-[#5B4A38]"
           >
-            {language === "ml" ? "" : "Then the food is served"}
+            {language === "ml" ? "അതു കഴിഞ്ഞ് അന്നദാനം" : "Then the food is served"}
           </p>
         </div>
       </div>
