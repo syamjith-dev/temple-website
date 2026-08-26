@@ -1,0 +1,213 @@
+import { useLayoutEffect, useRef } from "react";
+import heroImage from "../assets/images/temple-1.webp";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const About = () => {
+  const sectionRef = useRef(null);
+  const imageRef = useRef(null);
+  const contentRef = useRef(null);
+  const labelRef = useRef(null);
+  const headingRef = useRef(null);
+  const lineRef = useRef(null);
+  const paragraphRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reduceMotion) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // Image reveal
+      tl.fromTo(
+        imageRef.current,
+        {
+          opacity: 0,
+          x: -60,
+          scale: 1.08,
+        },
+        {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 1.2,
+          ease: "power3.out",
+        }
+      )
+
+        // Text container
+        .fromTo(
+          contentRef.current,
+          {
+            opacity: 0,
+            x: 60,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: "power3.out",
+          },
+          "-=0.9"
+        )
+
+        // Label
+        .fromTo(
+          labelRef.current,
+          {
+            opacity: 0,
+            y: 15,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+          },
+          "-=0.6"
+        )
+
+        // Heading
+        .fromTo(
+          headingRef.current,
+          {
+            opacity: 0,
+            y: 25,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          },
+          "-=0.4"
+        )
+
+        // Decorative line
+        .fromTo(
+          lineRef.current,
+          {
+            scaleX: 0,
+          },
+          {
+            scaleX: 1,
+            duration: 0.7,
+            ease: "power2.out",
+          },
+          "-=0.4"
+        )
+
+        // Paragraph
+        .fromTo(
+          paragraphRef.current,
+          {
+            opacity: 0,
+            y: 20,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          },
+          "-=0.3"
+        );
+
+      // Very subtle image parallax
+      gsap.to(imageRef.current, {
+        yPercent: -5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="about"
+      className="flex w-full items-center justify-center overflow-hidden bg-[#F6F1E7] px-6 py-20 md:px-10 lg:py-28"
+    >
+      <div className="grid w-full max-w-6xl grid-cols-1 md:grid-cols-2">
+
+        {/* Image */}
+        <div
+          ref={imageRef}
+          className="h-[55vh] overflow-hidden rounded-md md:h-[70vh] will-change-transform"
+        >
+          <div
+            className="h-full w-full bg-cover bg-center"
+            style={{ backgroundImage: `url(${heroImage})` }}
+          />
+        </div>
+
+        {/* Content */}
+        <div
+          ref={contentRef}
+          className="flex h-auto min-h-[55vh] flex-col justify-center px-5 py-12 text-center md:min-h-[70vh] md:px-12 lg:px-16"
+        >
+
+          {/* Section Label */}
+          <span
+            ref={labelRef}
+            className="font-body text-xs font-semibold uppercase tracking-[0.35em] text-[#A67C32]"
+          >
+            02 — Deity
+          </span>
+
+          {/* Heading */}
+          <h2
+            ref={headingRef}
+            className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl"
+          >
+            ശ്രീ വരാഹമൂർത്തി
+          </h2>
+
+          {/* Decorative Line */}
+          <div
+            ref={lineRef}
+            className="mx-auto mt-7 flex origin-center items-center gap-3"
+          >
+            <span className="h-px w-12 bg-[#A67C32]/50" />
+
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#A67C32]" />
+
+            <span className="h-px w-12 bg-[#A67C32]/50" />
+          </div>
+
+          {/* Description */}
+          <p
+            ref={paragraphRef}
+            className="mx-auto mt-8 max-w-xl font-malayalam text-base font-medium leading-8 text-[#5B4A38] sm:text-lg sm:leading-9"
+          >
+            ഭൂമിയെ രക്ഷിച്ച വരാഹാവതാരമായ ശ്രീ വരാഹമൂർത്തി ഉഗ്രസ്വഭാവവും
+            കരുണയും ഒരുപോലെ ഉള്ള ദൈവമാണ്. ശുദ്ധമായ ഭക്തിയോടെ
+            പ്രാർത്ഥിച്ചാൽ ദൈവാനുഗ്രഹം ഉറപ്പാണെന്നാണ് വിശ്വാസം.
+          </p>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

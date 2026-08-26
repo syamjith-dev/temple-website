@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://panniyoor-sree-varahamoorthy-temple.netlify.app/sitemap.xml

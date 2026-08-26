@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+
+
+:root {
+  font-family: "Manrope", sans-serif;
+}
+
+.font-display {
+  font-family: "Noto Serif Malayalam", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
