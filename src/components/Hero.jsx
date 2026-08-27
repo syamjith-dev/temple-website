@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import heroImage from "../assets/images/hero-img.png";
+import heroImage from "/images/hero-img.png";
 import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);

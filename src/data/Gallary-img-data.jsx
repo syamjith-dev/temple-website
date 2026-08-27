@@ -1,10 +1,10 @@
-import img1 from '../assets/images/ulsavam-4.webp'
-import img2 from '../assets/images/ulsavam-2.webp'
-import img3 from '../assets/images/ulsavam-3.webp'
-import img4 from '../assets/images/ulsavam-1.webp'
-import img5 from '../assets/images/ulsavam-5.webp'
-import img6 from '../assets/images/temple-1.webp'
-import img7 from '../assets/images/temple-2.webp'
+import img1 from '/images/ulsavam-4.webp'
+import img2 from '/images/ulsavam-2.webp'
+import img3 from '/images/ulsavam-3.webp'
+import img4 from '/images/ulsavam-1.webp'
+import img5 from '/images/ulsavam-5.webp'
+import img6 from '/images/temple-1.webp'
+import img7 from '/images/temple-2.webp'
 
 
 const gallaryImgData = [ 
