@@ -32,12 +32,12 @@ function Navbar() {
             </svg>
           </div>
 
-          <span className="font-display text-xl font-semibold tracking-wide text-[#ffffff] 
+          <h2 className="font-display text-xl font-semibold tracking-wide text-[#ffffff] 
           md:text-2xl">
             {language === "ml"
               ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
               : "Sree Varahamoorthy Temple"}
-          </span>
+          </h2>
         </a>
 
         {/* Desktop Navigation */}

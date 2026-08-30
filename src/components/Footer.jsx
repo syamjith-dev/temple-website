@@ -47,10 +47,10 @@ const Footer = () => {
         </span>
 
         {/* Temple Name */}
-        <p className="mt-4 font-malayalam text-lg font-medium text-[#F5EBDD] sm:text-xl">
-          {language === 'ml' ? "പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം" 
-          : "Panniyur Sree Varahamurthy Temple"}
-        </p>
+        <h3 className="mt-4 font-malayalam text-lg font-medium text-[#F5EBDD] sm:text-xl">
+          {language === 'ml' ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം പന്നിയൂർ • തുളുവങ്ങാട് • കണ്ണൂർ "
+            : "Sree Varahamurthy Temple Panniyoor • Thuluvangadu • Kannur"}
+        </h3>
 
         {/* Decorative Line */}
         <div className="mt-5 flex items-center gap-3">
@@ -62,10 +62,10 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <p className="mt-5 font-body text-xs tracking-wide text-[#CBBBA3]">
-          {language === 'ml' ? "© പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം" 
-          : "© Panniyur Sree Varahamurthy Temple"}
-        </p>
+        <h3 className="mt-5 font-body text-xs tracking-wide text-[#CBBBA3]">
+          {language === 'ml' ? "© ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
+            : "© Sree Varahamurthy Temple"}
+        </h3>
 
       </div>
     </footer>
