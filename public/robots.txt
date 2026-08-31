@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sreevarahamoorthy.netlify.app/sitemap.xml
+Sitemap: https://sree-varahamoorthy-temple.netlify.app/sitemap.xml
