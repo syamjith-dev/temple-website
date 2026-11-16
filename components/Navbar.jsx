@@ -44,7 +44,7 @@ function Navbar() {
         <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link, index) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
               className={`relative font-body text-sm text-[#ffffff] transition-colors duration-300 font-bold
                 hover:text-[#ffb700] ${index === 0 ? "text-[#000000]" : ""
@@ -75,7 +75,7 @@ function Navbar() {
           <div className="flex flex-col">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className=" text-center border-b border-[#a67c32]/15 py-4 font-body text-sm text-[#302417] transition-colors hover:text-[#a67c32]"

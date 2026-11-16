@@ -1,11 +1,13 @@
+
 import { useLayoutEffect, useRef } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import heroImage from "/images/hero-img.webp";
 import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const heroImage = "/images/hero-img.webp";
 
 function Hero() {
 

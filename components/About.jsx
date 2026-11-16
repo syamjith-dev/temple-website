@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
-import heroImage from "/images/temple-1.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../Context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const heroImage = "/images/temple-1.webp";
 
 const About = () => {
 
