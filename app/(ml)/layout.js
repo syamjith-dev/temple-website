@@ -27,9 +27,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Sree Varahamoorthy Temple",
-    title: "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം | തുളുവങ്ങാട്, കണ്ണൂർ",
+    title: "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം | Sree Varahamoorthy Temple, Kannur",
     description:
-      "പന്നിയൂർ, തുളുവങ്ങാട്, കണ്ണൂരിലെ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രത്തിന്റെ ചരിത്രം, പൂജകൾ, വഴിപാടുകൾ, ഉത്സവം എന്നിവ അറിയാം.",
+      "തുളുവങ്ങാട്, കണ്ണൂരിലെ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രത്തിന്റെ ചരിത്രം, പൂജകൾ, വഴിപാടുകൾ, ഉത്സവങ്ങൾ, ദർശന സമയം എന്നിവ അറിയാം.",
     url: "/",
     locale: "ml_IN",
     alternateLocale: ["en_IN"],

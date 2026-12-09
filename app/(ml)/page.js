@@ -1,10 +1,9 @@
-
 import TempleHome from "@/components/TempleHome";
 
 export const metadata = {
-  title: "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം | തുളുവങ്ങാട്, കണ്ണൂർ",
+  title: "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം | Sree Varahamoorthy Temple, Kannur",
   description:
-    "തുളുവങ്ങാട്, കണ്ണൂരിലെ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രത്തിന്റെ ചരിത്രം, പൂജകൾ, വഴിപാടുകൾ, ഉത്സവങ്ങൾ, ദർശന സമയം എന്നിവ അറിയാം.",
+    "തുളുവങ്ങാട്, കണ്ണൂരിലെ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം (Sree Varahamoorthy Temple, Kannur). ക്ഷേത്ര ചരിത്രം, പൂജകൾ, വഴിപാടുകൾ, ഉത്സവങ്ങൾ, ദർശന സമയം, ക്ഷേത്രത്തിലേക്കുള്ള വഴി എന്നിവ അറിയാം.",
 
   alternates: {
     canonical: "/",
@@ -15,7 +14,6 @@ export const metadata = {
     },
   },
 };
-
 
 export default function Home() {
   return <TempleHome />;

@@ -132,18 +132,20 @@ const Ulsavam = () => {
         {gallaryImgData.map((img, index) => (
           <div
             key={index}
-            className="group relative overflow-hidden"
+            className="group relative overflow-hidden rounded-2xl"
           >
             <img
               src={img.imgSrc}
               alt={`പന്നിയൂർ ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം ഉത്സവം ${index + 1}`}
               loading="lazy"
               decoding="async"
-              className="rounded-2xl h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="rounded-2xl h-full w-full object-cover transition-transform duration-700 
+              ease-out group-hover:scale-105"
             />
 
             {/* Subtle overlay */}
-            <div className="absolute inset-0 bg-[#302417]/0 transition-all duration-500 group-hover:bg-[#302417]/10" />
+            <div className="absolute inset-0 bg-[#302417]/0 transition-all duration-500 
+            group-hover:bg-[#302417]/10" />
           </div>
         ))}
       </div>

@@ -1,3 +1,7 @@
+
+"use client";
+
+import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
 const heroImage = "/images/temple-1.webp";
 
 const About = () => {
-
   const { language } = useLanguage();
 
   const sectionRef = useRef(null);
@@ -130,7 +133,7 @@ const About = () => {
           "-=0.3"
         );
 
-      // Very subtle image parallax
+      // Subtle image parallax
       gsap.to(imageRef.current, {
         yPercent: -5,
         ease: "none",
@@ -150,18 +153,27 @@ const About = () => {
     <section
       ref={sectionRef}
       id="about"
+      aria-labelledby="about-heading"
       className="flex w-full items-center justify-center overflow-hidden bg-[#F6F1E7] px-6 py-20 md:px-10 lg:py-28"
     >
       <div className="grid w-full max-w-6xl grid-cols-1 md:grid-cols-2">
 
-        {/* Image */}
+        {/* Temple Image */}
         <div
           ref={imageRef}
-          className="h-[55vh] overflow-hidden rounded-md md:h-[70vh] will-change-transform"
+          className="relative h-[55vh] overflow-hidden rounded-md will-change-transform md:h-[70vh]"
         >
-          <div
-            className="h-full w-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${heroImage})` }}
+          <Image
+            src={heroImage}
+            alt={
+              language === "ml"
+                ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം, പന്നിയൂർ, കണ്ണൂർ"
+                : "Sree Varahamoorthy Temple at Panniyoor, Kannur, Kerala"
+            }
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-center"
+            priority={false}
           />
         </div>
 
@@ -170,7 +182,6 @@ const About = () => {
           ref={contentRef}
           className="flex h-auto min-h-[55vh] flex-col justify-center px-5 py-12 text-center md:min-h-[70vh] md:px-12 lg:px-16"
         >
-
           {/* Section Label */}
           <span
             ref={labelRef}
@@ -182,14 +193,18 @@ const About = () => {
           {/* Heading */}
           <h2
             ref={headingRef}
+            id="about-heading"
             className="mt-5 font-malayalam text-3xl font-semibold text-[#302417] sm:text-4xl md:text-5xl"
           >
-            { language === "ml" ? "ശ്രീ വരാഹമൂർത്തി" : "Sree varahamoorthy"}
+            {language === "ml"
+              ? "ശ്രീ വരാഹമൂർത്തി"
+              : "Sree Varahamoorthy"}
           </h2>
 
           {/* Decorative Line */}
           <div
             ref={lineRef}
+            aria-hidden="true"
             className="mx-auto mt-7 flex origin-center items-center gap-3"
           >
             <span className="h-px w-12 bg-[#A67C32]/50" />
@@ -204,15 +219,10 @@ const About = () => {
             ref={paragraphRef}
             className="mx-auto mt-8 max-w-xl font-malayalam text-base font-medium leading-8 text-[#5B4A38] sm:text-lg sm:leading-9"
           >
-            
-            { language === "ml" ? `ഭൂമിയെ രക്ഷിച്ച വരാഹാവതാരമായ ശ്രീ വരാഹമൂർത്തി ഉഗ്രസ്വഭാവവും
-            കരുണയും ഒരുപോലെ ഉള്ള ദൈവമാണ്. ശുദ്ധമായ ഭക്തിയോടെ
-            പ്രാർത്ഥിച്ചാൽ ദൈവാനുഗ്രഹം ഉറപ്പാണെന്നാണ് വിശ്വാസം.` : 
-            `Shri Varahamurthy, the incarnation of Varaha who saved the earth, is a God who is both 
-            fierce and merciful. It is believed that if you pray to him with pure devotion, you are 
-            assured of divine blessings.`}
+            {language === "ml"
+              ? "ഭൂമിയെ രക്ഷിച്ച വരാഹാവതാരമായ ശ്രീ വരാഹമൂർത്തി ഉഗ്രസ്വഭാവവും കരുണയും ഒരുപോലെ ഉള്ള ദൈവമാണെന്നാണ് വിശ്വാസം. ശുദ്ധമായ ഭക്തിയോടെ പ്രാർത്ഥിക്കുന്ന ഭക്തർക്ക് ദൈവാനുഗ്രഹം ലഭിക്കുമെന്നാണ് വിശ്വാസം."
+              : "Lord Varahamurthy is worshipped as the Varaha incarnation of Lord Vishnu, who rescued the Earth. Devotees regard the deity as both powerful and compassionate and seek divine blessings through sincere prayers."}
           </p>
-
         </div>
       </div>
     </section>
