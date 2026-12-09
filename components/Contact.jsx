@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../Context/LanguageContext";
+import { Phone } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -136,8 +137,9 @@ const Contact = () => {
                 Phone
               </span>
 
-              <p className="mt-2 font-display text-lg tracking-wide text-[#302417]">
-                XXXXXXXX
+              <p className="mt-2 font-display text-lg tracking-wide text-[#573918] flex gap-2
+              font-bold">
+               <Phone className="text-[#75634E]"/> 954 444 8138
               </p>
             </div>
 
