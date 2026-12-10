@@ -1,4 +1,6 @@
 
+import { SocialLinksData } from "../data/Social-links-data";
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,6 +34,8 @@ const structuredData = {
       image: [
         "https://sreevarahamoorthy.netlify.app/images/templeicon.webp",
       ],
+      telephone: "+919544448138",
+      sameAs: SocialLinksData.map((item) => item.href),
     },
     {
       "@type": "WebSite",

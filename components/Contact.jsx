@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../Context/LanguageContext";
 import { Phone } from "lucide-react";
+import { SocialLinksData, SocialIcon } from "../data/Social-links-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -141,6 +142,28 @@ const Contact = () => {
               font-bold">
                <Phone className="text-[#75634E]"/> 954 444 8138
               </p>
+            </div>
+
+            {/* Social Links */}
+            <div className="py-5">
+              <div className="flex items-center gap-3.5">
+                {SocialLinksData.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={language === "ml" ? social.ml : social.en}
+                    title={language === "ml" ? social.ml : social.en}
+                    className="group flex h-12 w-12 items-center justify-center rounded-full border border-[#A67C32]/35 bg-[#F6F1E7] text-[#8F6827] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#A67C32] hover:bg-[#A67C32] hover:text-[#F6F1E7] hover:shadow-[0_10px_24px_-10px_rgba(166,124,50,0.65)]"
+                  >
+                    <SocialIcon
+                      id={social.id}
+                      className="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
+                    />
+                  </a>
+                ))}
+              </div>
             </div>
 
           </div>
