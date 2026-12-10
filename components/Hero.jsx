@@ -1,5 +1,6 @@
 
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -60,68 +61,31 @@ function Hero() {
       introTimeline
         .fromTo(
           omRef.current,
-          {
-            opacity: 0,
-            y: 25,
-            scale: 0.8,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-          }
+          { opacity: 0, y: 15, scale: 0.9 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.45 }
         )
         .fromTo(
           headingRef.current,
-          {
-            opacity: 0,
-            y: 45,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-          },
-          "-=0.35"
+          { opacity: 0.85, y: 18 },
+          { opacity: 1, y: 0, duration: 0.55 },
+          "-=0.3"
         )
         .fromTo(
           locationRef.current,
-          {
-            opacity: 0,
-            y: 20,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-          },
-          "-=0.5"
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45 },
+          "-=0.35"
         )
         .fromTo(
           buttonRef.current,
-          {
-            opacity: 0,
-            y: 20,
-            scale: 0.96,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.7,
-          },
-          "-=0.4"
+          { opacity: 0, y: 12, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.45 },
+          "-=0.3"
         )
         .fromTo(
           scrollRef.current,
-          {
-            opacity: 0,
-          },
-          {
-            opacity: 1,
-            duration: 0.7,
-          },
+          { opacity: 0 },
+          { opacity: 1, duration: 0.45 },
           "-=0.2"
         );
 
@@ -201,9 +165,23 @@ function Hero() {
       {/* Hero Image */}
       <div
         ref={imageRef}
-        className="absolute inset-0 bg-cover bg-center will-change-transform"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      />
+        className="absolute inset-0 will-change-transform"
+      >
+        <Image
+          src={heroImage}
+          alt={
+            language === "ml"
+              ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
+              : "Sree Varahamoorthy Temple"
+          }
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={75}
+          className="object-cover object-center"
+        />
+      </div>
 
       {/* Warm Overlay */}
       <div className="absolute inset-0 bg-[#000000]/30" />

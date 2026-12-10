@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../Context/LanguageContext";
@@ -157,11 +158,19 @@ const About = () => {
         {/* Image */}
         <div
           ref={imageRef}
-          className="h-[55vh] overflow-hidden rounded-md md:h-[70vh] will-change-transform"
+          className="relative h-[55vh] overflow-hidden rounded-md md:h-[70vh] will-change-transform"
         >
-          <div
-            className="h-full w-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${heroImage})` }}
+          <Image
+            src={heroImage}
+            alt={
+              language === "ml"
+                ? "ശ്രീ വരാഹമൂർത്തി ക്ഷേത്രം"
+                : "Sree Varahamoorthy Temple"
+            }
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            quality={75}
+            className="object-cover object-center"
           />
         </div>
 
